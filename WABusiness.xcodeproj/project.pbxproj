@@ -22,6 +22,7 @@
 		5C82931485F0C8F206AB2D4A /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 58DD0CADBF6491CDE68EC3B4 /* AVFoundation.framework */; };
 		5E38E0E102F8D9FDAD23A7C2 /* EnvConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5239786BFAAB8B4AA5E6305 /* EnvConfig.swift */; };
 		7D7D2B5ACBB182F3FCBE7D7B /* ScreenCaptureKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 548917B6C7D49C36B746D0F8 /* ScreenCaptureKit.framework */; };
+		86702FA9B4D91FC2D83FE458 /* APIKeysSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D08427BC18862D530CEBF43 /* APIKeysSection.swift */; };
 		93EB71D8D8A2A65A560B8C10 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BE22DCDADB988C8122EDA08C /* Assets.xcassets */; };
 		A2491A6DEA7D8AA68EAFADB7 /* MarkdownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD48A7C2805CE1C02A450A05 /* MarkdownView.swift */; };
 		A6503BFD47E013EC8EC8E31E /* AppViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 004585245ED243B06451E8ED /* AppViewModel.swift */; };
@@ -59,6 +60,7 @@
 		6405268FA4A76D83E0F35694 /* HotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyManager.swift; sourceTree = "<group>"; };
 		6D46F7FBF57F626B3CCFE96F /* ConversationTurn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationTurn.swift; sourceTree = "<group>"; };
 		6E1EAAA6486820AE16B7BC66 /* OverlayWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayWindowController.swift; sourceTree = "<group>"; };
+		8D08427BC18862D530CEBF43 /* APIKeysSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIKeysSection.swift; sourceTree = "<group>"; };
 		97D61F07D28543246955B0A3 /* WABusiness.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WABusiness.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA7C2C769BA10B65398D6638 /* ModelRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelRouter.swift; sourceTree = "<group>"; };
 		BB61A8CFF3CF61C70291C8E1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -94,6 +96,7 @@
 			isa = PBXGroup;
 			children = (
 				23B4D729908A1A6804F9DEB5 /* AnswerView.swift */,
+				8D08427BC18862D530CEBF43 /* APIKeysSection.swift */,
 				C5B81B4D8587474C015E9A76 /* ContentView.swift */,
 				3875F5B38B59CB18B1A57452 /* HistoryView.swift */,
 				BD48A7C2805CE1C02A450A05 /* MarkdownView.swift */,
@@ -237,6 +240,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				86702FA9B4D91FC2D83FE458 /* APIKeysSection.swift in Sources */,
 				48DE2F8891C8682623B8D2D8 /* AnswerView.swift in Sources */,
 				198B3B8196332597F2F66A6B /* AppDelegate.swift in Sources */,
 				A6503BFD47E013EC8EC8E31E /* AppViewModel.swift in Sources */,

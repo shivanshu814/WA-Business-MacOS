@@ -96,6 +96,36 @@ struct ModePill: View {
     }
 }
 
+// MARK: - Window drag
+// The overlay is a borderless window hosting SwiftUI, where
+// isMovableByWindowBackground is unreliable: the hosting view eats the
+// mouse-down before the window can start a drag. This view starts the drag
+// explicitly, so it works behind empty space and as a visible grip.
+final class WindowDragNSView: NSView {
+    override var mouseDownCanMoveWindow: Bool { true }
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+    override func mouseDown(with event: NSEvent) {
+        window?.performDrag(with: event)
+    }
+}
+
+struct WindowDragArea: NSViewRepresentable {
+    func makeNSView(context: Context) -> WindowDragNSView { WindowDragNSView() }
+    func updateNSView(_ nsView: WindowDragNSView, context: Context) {}
+}
+
+struct DragGrip: View {
+    var body: some View {
+        Image(systemName: "line.3.horizontal")
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundColor(.spSubtext)
+            .frame(width: 18, height: 26)
+            .contentShape(Rectangle())
+            .overlay(WindowDragArea())
+            .help("Drag to move")
+    }
+}
+
 // MARK: - Filler banner
 struct FillerBanner: View {
     let text: String
@@ -312,6 +342,8 @@ struct SpotlightBar: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 12) {
+                DragGrip()
+
                 WaveformView(active: vm.isListening)
 
                 Divider()
@@ -488,6 +520,7 @@ struct ContentView: View {
                     ))
             }
         }
+        .background(WindowDragArea())
         .background(.ultraThinMaterial.opacity(0.6))
         .overlay(
             RoundedRectangle(cornerRadius: 18)

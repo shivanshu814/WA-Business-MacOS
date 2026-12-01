@@ -29,6 +29,55 @@ struct EnvConfig {
         return v.isEmpty ? nil : v
     }
 
+    // MARK: - Editing keys from inside the app
+
+    // The file the in-app key editor writes to. It is also first in load()'s
+    // search order, so a saved key wins over any older .env further down.
+    static var userEnvPath: String {
+        FileManager.default.homeDirectoryForCurrentUser.path + "/.wabusiness.env"
+    }
+
+    // The value as the app currently resolves it, for prefilling the editor.
+    static func value(_ key: String) -> String { load(key) }
+
+    // Sets (or, with an empty value, removes) KEY in ~/.wabusiness.env.
+    // Every other line, comments included, is kept exactly as it was.
+    @discardableResult
+    static func save(_ updates: [String: String]) -> Bool {
+        let path = userEnvPath
+        let existing = (try? String(contentsOfFile: path, encoding: .utf8)) ?? ""
+        var lines = existing.isEmpty ? [] : existing.components(separatedBy: "\n")
+        if lines.last == "" { lines.removeLast() }
+
+        for (key, raw) in updates {
+            let value = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+            let matches: (String) -> Bool = { line in
+                let t = line.trimmingCharacters(in: .whitespaces)
+                guard !t.hasPrefix("#"), let eq = t.firstIndex(of: "=") else { return false }
+                return t[..<eq].trimmingCharacters(in: .whitespaces) == key
+            }
+            if value.isEmpty {
+                lines.removeAll(where: matches)
+            } else if let i = lines.firstIndex(where: matches) {
+                lines[i] = "\(key)=\(value)"
+                // Drop any duplicates further down so the file has one truth.
+                var j = lines.count - 1
+                while j > i { if matches(lines[j]) { lines.remove(at: j) }; j -= 1 }
+            } else {
+                lines.append("\(key)=\(value)")
+            }
+        }
+
+        let out = lines.joined(separator: "\n") + "\n"
+        do {
+            try out.write(toFile: path, atomically: true, encoding: .utf8)
+            try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: path)
+            return true
+        } catch {
+            return false
+        }
+    }
+
     private static func load(_ key: String) -> String {
         // 1. Process env (Xcode scheme)
         if let val = ProcessInfo.processInfo.environment[key], !val.isEmpty { return val }

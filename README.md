@@ -150,7 +150,7 @@ blank drops that provider from every chain. One working key is enough to run.
 | Code | OpenRouter Sonnet 4.5, OpenAI, OpenRouter GPT-4o, Groq, Bedrock | 8192 |
 | Review | OpenRouter Sonnet 4.5, OpenAI, OpenRouter GPT-4o, Groq, Bedrock | 4096 |
 | Design | OpenRouter Sonnet 4.5, OpenAI, Groq, Bedrock, Cloudflare | 8192 |
-| Salary | OpenRouter Sonnet 4.5, OpenAI, Groq, Cloudflare, Bedrock | 2048 |
+| Salary | OpenRouter Sonnet 4.5, OpenAI, Groq, Cloudflare, Bedrock | 1024 |
 | Local | OpenRouter Sonnet 4.5, OpenAI, OpenRouter GPT-4o, Bedrock | 8192 |
 | Screenshot | OpenRouter Sonnet 4.5, OpenAI, OpenRouter GPT-4o (vision only) | 8192 |
 | Cloud | Cursor agent, no chain and no fallback | not applicable |
@@ -269,10 +269,18 @@ go in beforehand, in Setup, under "Salary & negotiation":
 - **Leverage and constraints**, such as a competing offer or a notice period
   you want bought out.
 
-Then during the call, hit the Salary pill or just ask about the offer. Answers
-come back as: where this stands, my number, why it holds, the word for word
-sentence to say next, the two or three objections most likely to come back with
-a reply for each, and the floor to walk at with what to trade instead.
+Then during the call, hit the Salary pill or just ask about the offer.
+
+The default answer is deliberately tiny, because this mode runs live and someone
+is waiting for you to speak. Dictate what they just said and you get back the
+words to say and one line on what to do the moment you stop talking. That is
+all. Nothing to skim past, nothing to skip.
+
+The long form is there when you ask for it, not by default. "What do I do with
+this offer", "prep me for tomorrow", "should I counter" gets the full pass:
+where it stands, the number, why it holds, the opener, the two or three
+objections most likely to come back with a reply for each, and the floor with
+what to trade instead.
 
 Two things it will not do. It never quotes a market figure, percentile or
 company band as if it were data, because a number that collapses when they ask

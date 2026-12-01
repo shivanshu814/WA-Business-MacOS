@@ -92,6 +92,9 @@ struct SetupView: View {
                 }
                 .padding(.top, 6)
 
+                APIKeysSection()
+                    .padding(.top, 10)
+
                 sectionDivider
 
                 // Hands-free delay
@@ -198,7 +201,7 @@ struct SetupView: View {
                 .padding(.top, 24)
 
                 if !hasAnyProvider {
-                    Text("Add at least one API key to ~/.wabusiness.env, then re-test.")
+                    Text("Add at least one API key under Providers → Edit API keys.")
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                         .padding(.top, 8)
